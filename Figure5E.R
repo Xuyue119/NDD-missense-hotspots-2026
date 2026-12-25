@@ -6,9 +6,9 @@ library(ggpubr)
 INPUT_DIR <- "data/"
 OUT_DIR   <- "output"
 
-drsa_df <- read.csv(file.path(INPUT_DIR, "dRSA_long.csv"),
+drsa_df <- read.csv(file.path(INPUT_DIR, "Figure5E.dRSA_long.csv"),
                     stringsAsFactors = FALSE)
-stats   <- read.csv(file.path(INPUT_DIR, "dRSA_stats.csv"),
+stats   <- read.csv(file.path(INPUT_DIR, "Figure5E.dRSA_stats.csv"),
                     stringsAsFactors = FALSE)
 
 drsa_df$Group <- factor(drsa_df$Group,
@@ -61,4 +61,4 @@ if (length(comps) > 0) {
     size = 6.0, vjust = 0.4)
 }
 
-ggsave(file.path(OUT_DIR, "PanelA_dRSA_violin.pdf"), p_A, width = 12, height = 11)
+ggsave(file.path(OUT_DIR, "Figure5E_dRSA_violin.svg"), p_A, width = 12, height = 11)

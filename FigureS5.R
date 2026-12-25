@@ -2,7 +2,7 @@ library(ggplot2)
 #Figure S5B-D
 read_input<-function(f,cols){p<-file.path("data",f);if(!file.exists(p))stop("Missing ",p);d<-read.csv(p,check.names=FALSE,stringsAsFactors=FALSE);m<-setdiff(cols,names(d));if(length(m))stop(f," missing: ",paste(m,collapse=", "));d}
 fmtp<-function(p)ifelse(p<.001,"<0.001",sprintf("%.3f",p))
-cols<-c(Both="#c75a35",Non="#4C83A8")
+cols<-c(Denovonear-clustered="#c75a35",3D-CLUMP-clustered="#4C83A8")
 forest<-read_input("FigureS5B_forest.csv",c("Score","Label","Beta","CI_low","CI_high","P_BH"))
 oe<-read_input("FigureS5CD_oe.csv",c("Figure","Metric","Group","N","Hits","Observed","Expected","Fisher_P","OE_P"))
 if(nrow(forest)!=4L||!setequal(oe$Group,names(cols))||!setequal(oe$Figure,c("S5C","S5D")))stop("Figure S5 input mismatch")

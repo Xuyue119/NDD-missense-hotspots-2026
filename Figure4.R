@@ -524,7 +524,7 @@ g <- read.csv(
   stringsAsFactors=FALSE,
   check.names=FALSE
 )
-
+names(g)[names(g)=="Support class"] <- "Class"
 stopifnot(all(c("Gene","Class") %in% names(g)))
 
 g$Gene <- trimws(g$Gene)

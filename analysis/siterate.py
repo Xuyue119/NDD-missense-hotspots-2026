@@ -10,7 +10,8 @@ from Bio.Seq import Seq
 from denovonear.__main__ import load_mutation_rates,load_genes,load_gencode
 from denovonear.site_specific_rates import SiteRates
 
-# 1. Fixed references and inputs
+# 1. Reference files and analysis inputs
+
 GTF = "ref/gencode.v38.annotation.gtf"
 FASTA = "ref/GRCh38.p13.genome.fa"
 
@@ -27,10 +28,6 @@ QC_EXCLUDED = "output/SiteRates_115_Excluded.tsv"
 QC_MISSING = "output/SiteRates_115_MissingObserved.tsv"
 
 EXPECTED_GENES = 115
-
-EXPECTED_GENES=115
-COMP=str.maketrans("ACGT","TGCA")
-BASES=set("ACGT")
 
 # 2. Output columns
 OP_COLUMNS=[

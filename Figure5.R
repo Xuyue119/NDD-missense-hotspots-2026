@@ -6,10 +6,10 @@ read_input <- function(f,cols){p<-file.path("data",f);if(!file.exists(p))
  d<-read.csv(p,check.names=FALSE,stringsAsFactors=FALSE)
  m<-setdiff(cols,names(d));if(length(m))stop(f," missing: ",paste(m,collapse=", "));d}
 fmtp <- function(p)ifelse(p<0.001,"<0.001",sprintf("%.3f",p))
-cols <- c("Denovonear-clustered"="#c75a35","3D-CLUMP-clustered"="#4C83A8")
+cols <- c("Both"="#c75a35","Non"="#4C83A8")
 forest <- read_input("Figure5B_forest.csv",c("Score","Label","Beta","CI_low","CI_high","P_BH"))
 oe <- read_input("Figure5CD_oe.csv",
-                 c("Figure","Metric","Group","N","Hits","Observed","Expected","Fisher_P","OE_P"))
+                 c("Metric","Group","N","Hits","Observed","Expected","Fisher_P","OE_P"))
 
 #Figure 5B
 order_score <- c("CADD_phred","REVEL_rankscore","MPC_rankscore","AlphaMissense_rankscore")

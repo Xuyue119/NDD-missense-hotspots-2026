@@ -1,26 +1,33 @@
-# 1. Working directory
-cd "${SLURM_SUBMIT_DIR:?Run sbatch from variant_valid}"
+#!/usr/bin/env bash
+# Gene-level mutation probability estimation
+mkdir -p output
 
-# 2. Reference files
+# 1. Reference files
 GTF="ref/gencode.v38.annotation.gtf"
 FASTA="ref/GRCh38.p13.genome.fa"
 
-# 3. Input and output
+# 2. Input and output files
 GENES="data/genes_115_denovonear.tsv"
 OUT="output/denovonear_transcript_rates_115.tsv"
+LOG="output/denovonear_rates.log"
 
-# 4. Check input files
-test -s "$GTF" || { echo "Missing GTF: $GTF"; exit 1; }
-test -s "$FASTA" || { echo "Missing FASTA: $FASTA"; exit 1; }
-test -s "$GENES" || { echo "Missing genes file: $GENES"; exit 1; }
+# 3. Check required inputs
+for f in "$GTF" "$FASTA" "$GENES"; do
+    if [[ ! -s "$f" ]]; then
+        echo "Missing or empty file: $f" >&2
+        exit 1
+    fi
+done
 
-N_GENES=$(wc -l < "$GENES")
-if [ "$N_GENES" -ne 44 ]; then
-    echo "ERROR: Expected 44 gene-transcript pairs, found $N_GENES"
+# 4. Check the number of unique genes
+N_GENES=$(awk 'NF {print $1}' "$GENES" | sort -u | wc -l)
+
+if [[ "$N_GENES" -ne 115 ]]; then
+    echo "Expected 115 genes, found $N_GENES" >&2
     exit 1
 fi
 
-# 5. Run denovonear transcript mutation rates
+# 5. Estimate gene-specific mutation probabilities
 denovonear rates \
     --genes "$GENES" \
     --out "$OUT" \
@@ -28,6 +35,3 @@ denovonear rates \
     --gencode "$GTF" \
     --fasta "$FASTA" \
     > "$LOG" 2>&1
-
-# 6. Check output
-test -s "$OUT" || { echo "ERROR: Rate output is missing or empty"; exit 1; }

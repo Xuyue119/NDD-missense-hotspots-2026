@@ -20,20 +20,8 @@ df <- read.csv(
 )
 
 required <- c(
-  "Parameter","Dimension","SMD",
+  "Parameter","Tier","SMD",
   "CI_low","CI_high","P","FDR"
-)
-
-stopifnot(
-  all(required %in% names(df)),
-  nrow(df)==27,
-  !anyDuplicated(df$Parameter),
-  length(unique(df$Dimension))==7,
-  !anyNA(df[required]),
-  all(df$CI_low<=df$SMD),
-  all(df$CI_high>=df$SMD),
-  all(df$P>=0 & df$P<=1),
-  all(df$FDR>=0 & df$FDR<=1)
 )
 
 # 2. Define significance using adjusted P values

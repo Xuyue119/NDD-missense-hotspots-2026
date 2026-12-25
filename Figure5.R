@@ -1,4 +1,4 @@
-#Figure 5B-D: Denovonear versus 3D-CLUMP
+#Figure 5B-D: Both-clustered versus Non-clustered variants
 library(ggplot2)
 
 read_input <- function(f,cols){p<-file.path("data",f);if(!file.exists(p))

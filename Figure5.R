@@ -16,7 +16,7 @@ order_score <- c("CADD_phred","REVEL_rankscore","MPC_rankscore","AlphaMissense_r
 forest<-forest[match(order_score,forest$Score),,drop=FALSE]
 forest$Y<-rev(seq_len(nrow(forest)))
 forest$Stars<-ifelse(forest$P_BH<.001,"***",ifelse(forest$P_BH<.01,"**",ifelse(forest$P_BH<.05,"*","")))
-p5b<-ggplot(forest,aes(x=Beta,y=Y))+geom_vline(xintercept=0,linetype="dashed",color="grey65")+geom_segment(aes(x=CI_low,xend=CI_high,yend=Y),linewidth=.7,color="#4C83A8")+geom_point(size=2.6,color="#4C83A8")+geom_text(aes(label=Stars),nudge_y=.22,size=4)+scale_y_continuous(breaks=forest$Y,labels=forest$Label)+labs(x="Standardized score difference: Denovonear - 3D-CLUMP (95% CI)",y=NULL)+theme_classic(base_size=10)+theme(axis.line.y=element_blank(),axis.ticks.y=element_blank())
+p5b<-ggplot(forest,aes(x=Beta,y=Y))+geom_vline(xintercept=0,linetype="dashed",color="grey65")+geom_segment(aes(x=CI_low,xend=CI_high,yend=Y),linewidth=.7,color="#4C83A8")+geom_point(size=2.6,color="#4C83A8")+geom_text(aes(label=Stars),nudge_y=.22,size=4)+scale_y_continuous(breaks=forest$Y,labels=forest$Label)+labs(x="Standardized score difference\nBoth-clustered - Non-clustered (95% CI)",y=NULL)+theme_classic(base_size=10)+theme(axis.line.y=element_blank(),axis.ticks.y=element_blank())
 print(p5b)
 ggsave("output/Figure5B.pdf",p5b,width=9,height=5,units="cm")
 

@@ -11,18 +11,22 @@ from denovonear.__main__ import load_mutation_rates,load_genes,load_gencode
 from denovonear.site_specific_rates import SiteRates
 
 # 1. Fixed references and inputs
-GTF="/gdata01/user/xuy/project/2026hotspot/denovonear/ref/gencode.v38.annotation.gtf"
-FASTA="/gdata01/user/xuy/project/2026hotspot/denovonear/ref/GRCh38.p13.genome.fa"
-GENES="input/genes_115_denovonear.tsv"
-SELECTED="input/selected_transcripts_115.tsv"
-OBSERVED="input/observed_unique_SNVs_115.tsv"
+GTF = "ref/gencode.v38.annotation.gtf"
+FASTA = "ref/GRCh38.p13.genome.fa"
 
-GENE_RATES="output/denovonear_transcript_rates_115.tsv"
-OUTPUT="output/AllPossibleMissenseSNVs_115_GRCh38.tsv.gz"
+GENES = "data/genes_115_denovonear.tsv"
+SELECTED = "data/selected_transcripts_115.tsv"
+OBSERVED = "data/observed_unique_SNVs_115.tsv"
 
-QC_GENE="output/TableStats_SiteRates_115Gene_QC.tsv"
-QC_EXCLUDED="output/TableStats_SiteRates_115_Excluded.tsv"
-QC_MISSING="output/TableStats_SiteRates_115_MissingObserved.tsv"
+GENE_RATES = "output/denovonear_transcript_rates_115.tsv"
+
+OUTPUT = "output/AllPossibleMissenseSNVs_115_GRCh38.tsv.gz"
+
+QC_GENE = "output/SiteRates_115Gene_QC.tsv"
+QC_EXCLUDED = "output/SiteRates_115_Excluded.tsv"
+QC_MISSING = "output/SiteRates_115_MissingObserved.tsv"
+
+EXPECTED_GENES = 115
 
 EXPECTED_GENES=115
 COMP=str.maketrans("ACGT","TGCA")
@@ -324,7 +328,7 @@ def export_gene(gene,tx,ensp,mut_dict,fasta,writer,seen,observed):
     )
     observed_total=sum(1 for key in observed if key[0]==gene)
     summary={
-        "Table_title":"SiteRates_44Gene_QC",
+        "Table_title":"SiteRates_115Gene_QC",
         "Gene":gene,
         "ENSEMBL_TRANSCRIPT":stable_id(tx.name),
         "ENSEMBL_PROTEIN":ensp,
@@ -364,7 +368,7 @@ def main():
     if set(selected)!=set(transcripts):
         raise ValueError("Selected genes differ from denovonear input genes")
     if any(key[0] not in selected for key in observed):
-        raise ValueError("Observed variants include genes outside selected 44")
+        raise ValueError("Observed variants include genes outside selected 115")
     print("Selected genes:",len(selected),flush=True)
     print("Observed unique SNVs:",len(observed),flush=True)
     mut_dict=load_mutation_rates(None)

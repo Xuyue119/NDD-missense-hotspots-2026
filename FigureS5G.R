@@ -4,19 +4,14 @@ library(dplyr)
 INPUT_DIR <- "data"
 OUT_DIR   <- "output"
 
-mv_clean <- read.csv(file.path(INPUT_DIR, "FigureS5G_mv_clean.csv")stringsAsFactors = FALSE)
+mv_clean <- read.csv(file.path(INPUT_DIR, "FigureS5G_mv_clean.csv"), stringsAsFactors = FALSE)
 
 stats_file <- file.path(INPUT_DIR, "FigureS5G_stats.csv")
-if (file.exists(stats_file)) {
-  stats <- read.csv(stats_file, stringsAsFactors = FALSE)
-  permanova_p <- stats$PERMANOVA_p[1]
-  cv_auc_val  <- stats$CV_AUC[1]
-  cent_p      <- stats$Centroid_p[1]
-} else {
-  permanova_p <- 0.104
-  cv_auc_val  <- 0.58
-  cent_p      <- 0.155
-}
+stats <- read.csv(stats_file, stringsAsFactors = FALSE)
+permanova_p <- stats$PERMANOVA_p[1]
+cv_auc_val  <- stats$CV_AUC[1]
+cent_p      <- stats$Centroid_p[1]
+
 
 param_cols <- setdiff(colnames(mv_clean), c("UID", "Group"))
 

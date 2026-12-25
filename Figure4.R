@@ -1,8 +1,3 @@
-rm(list=ls())
-setwd(".")
-
-####################Packages and settings####################
-
 library(ggplot2)
 library(dplyr)
 library(data.table)
@@ -31,8 +26,7 @@ get_stars <- function(p){
                 ifelse(p<0.05,"*","")))
 }
 
-####################Figure 4A-B: genetic burden####################
-
+#Figure 4A-B: genetic burden
 # 1. Read summary statistics
 
 forest <- read.csv(
@@ -194,8 +188,7 @@ p4b <- ggplot(
 
 save_plot(p4b,"Figure4B_OE_forest",15,8)
 
-####################Figure 4C: GTEx tissue expression####################
-
+#Figure 4C: GTEx tissue expression
 # 4. Read expression sampling results
 
 x <- read.csv(
@@ -263,8 +256,7 @@ p4c <- ggplot(
 
 save_plot(p4c,"Figure4C_GTEx",22,15)
 
-####################Figure 4D: developing human cortex####################
-
+#Figure 4D: developing human cortex
 # 5. Download expression data and metadata
 
 expr_file <- "exprMatrix.tsv.gz"
@@ -661,8 +653,7 @@ write.csv(
   row.names=FALSE
 )
 
-####################Figure S4B: cell-type comparisons####################
-
+#Figure S4B: cell-type comparisons
 # 17. Class-specific module scores
 
 so_class <- AddModuleScore(
@@ -789,8 +780,3 @@ if(file.exists("data/scRNA_bubble.csv")){
     )
   }
 }
-
-capture.output(
-  sessionInfo(),
-  file="output/Figure4_sessionInfo.txt"
-)

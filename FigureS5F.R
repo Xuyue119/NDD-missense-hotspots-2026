@@ -1,41 +1,148 @@
+#Figure S5F: structural descriptors
 library(ggplot2)
 library(dplyr)
+library(svglite)
 
-INPUT_DIR <- "data"
-OUT_DIR   <- "output"
+dir.create("output",recursive=TRUE,showWarnings=FALSE)
 
+# 1. Read structural descriptor statistics
 
-df <- read.csv(file.path(INPUT_DIR, "FigureS5F_parameters.csv"),
-               stringsAsFactors = FALSE)
+input_file <- "data/FigureS5F_parameters.csv"
+
+if(!file.exists(input_file)){
+  stop("Missing input: ",input_file)
+}
+
+df <- read.csv(
+  input_file,
+  stringsAsFactors=FALSE,
+  check.names=FALSE
+)
+
+required <- c(
+  "Parameter","Dimension","SMD",
+  "CI_low","CI_high","P","FDR"
+)
+
+stopifnot(
+  all(required %in% names(df)),
+  nrow(df)==27,
+  !anyDuplicated(df$Parameter),
+  length(unique(df$Dimension))==7,
+  !anyNA(df[required]),
+  all(df$CI_low<=df$SMD),
+  all(df$CI_high>=df$SMD),
+  all(df$P>=0 & df$P<=1),
+  all(df$FDR>=0 & df$FDR<=1)
+)
+
+# 2. Define significance using adjusted P values
+
 df <- df %>%
-  filter(!is.na(SMD)) %>%
   mutate(
-    Evidence_Level = factor(Evidence_Level,
-                            levels = c("Strong", "Supporting", "No evidence")),
-    Param_f = factor(Parameter, levels = Parameter[order(SMD)])
+    Significance=ifelse(
+      FDR<0.05,
+      "FDR < 0.05",
+      "FDR >= 0.05"
+    ),
+    Stars=case_when(
+      FDR<0.001~"***",
+      FDR<0.01~"**",
+      FDR<0.05~"*",
+      TRUE~""
+    )
+  ) %>%
+  arrange(SMD)
+
+df$Parameter <- factor(
+  df$Parameter,
+  levels=df$Parameter
+)
+
+df$Significance <- factor(
+  df$Significance,
+  levels=c("FDR < 0.05","FDR >= 0.05")
+)
+
+# 3. Check significant descriptors
+
+significant <- df %>%
+  filter(FDR<0.05)
+
+print(significant)
+
+if(!setequal(as.character(significant$Parameter),"dRSA")){
+  warning("Significant descriptors differ from the study results.")
+}
+
+# 4. Forest plot
+
+colors <- c(
+  "FDR < 0.05"="#C95131",
+  "FDR >= 0.05"="#999999"
+)
+
+offset <- 0.035*diff(
+  range(c(df$CI_low,df$CI_high))
+)
+
+pS5f <- ggplot(
+  df,
+  aes(x=SMD,y=Parameter,color=Significance)
+)+
+  geom_vline(
+    xintercept=0,
+    linetype="dashed",
+    color="grey50",
+    linewidth=0.55
+  )+
+  geom_segment(
+    aes(
+      x=CI_low,
+      xend=CI_high,
+      y=Parameter,
+      yend=Parameter
+    ),
+    linewidth=0.65
+  )+
+  geom_point(size=2.7)+
+  geom_text(
+    aes(
+      x=CI_high+offset,
+      label=Stars
+    ),
+    size=4,
+    fontface="bold",
+    show.legend=FALSE
+  )+
+  scale_color_manual(
+    values=colors,
+    drop=FALSE
+  )+
+  scale_x_continuous(
+    expand=expansion(mult=c(0.05,0.12))
+  )+
+  labs(
+    x=paste0(
+      "Standardized mean difference (95% CI)\n",
+      "Non-clustered - Both-clustered"
+    ),
+    y=NULL,
+    color=NULL
+  )+
+  theme_classic(base_size=10)+
+  theme(
+    axis.text=element_text(color="black"),
+    axis.text.y=element_text(size=8),
+    axis.ticks.y=element_blank(),
+    axis.line.y=element_blank(),
+    legend.position="top",
+    legend.text=element_text(size=9),
+    plot.margin=margin(6,12,6,6)
   )
 
-p_C <- ggplot(df, aes(x = SMD, y = Param_f, color = Evidence_Level)) +
-  geom_vline(xintercept = 0, linetype = "dashed", color = "black", alpha = 0.5) +
-  geom_errorbarh(aes(xmin = SMD_CI_L, xmax = SMD_CI_U),
-                 height = 0.3, linewidth = 0.7) +
-  geom_point(size = 4.0) +
-  scale_color_manual(
-    values = c("Strong" = "#D05A4E", "Supporting" = "#E8A33D", "No evidence" = "#BDBDBD"),
-    labels = c("Strong" = "FDR-significant (q < 0.05)",
-               "Supporting" = "CI excl. 0, q \u2265 0.05",
-               "No evidence" = "No evidence")) +
-  theme_bw(base_size = 20) +
-  labs(x = "SMD (Both \u2212 Non)", y = "",
-       title = "C. All 27 non-redundant parameters",
-       subtitle = "dRSA is the only FDR-significant parameter (red)",
-       color = "Evidence level") +
-  theme(axis.text.y   = element_text(size = 15),
-        axis.text.x   = element_text(size = 17),
-        plot.title    = element_text(size = 24, face = "bold"),
-        plot.subtitle = element_text(size = 18, color = "grey40"),
-        legend.position = "bottom",
-        legend.text     = element_text(size = 16),
-        legend.title    = element_text(size = 17))
+print(pS5f)
 
-ggsave(file.path(OUT_DIR, "FigureS5F_ParamForest.pdf"), p_C, width = 15, height = 16)
+# 5. Export vector graphics
+
+ggsave("output/FigureS5F_structural_descriptors.svg",pS5f,width=17,height=19,units="cm")

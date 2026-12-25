@@ -16,6 +16,7 @@ FASTA="${REF_DIR}/GRCh38.p13.genome.fa"
 STRUCTURES="/path/to/UP000005640_9606_HUMAN_v6.tar"
 
 1D: sequence-based clustering
+
 Denovonear cluster \
   --in grch38.dnms.txt \
   --gencode gencode.v38.annotation.gtf \
@@ -24,6 +25,7 @@ Denovonear cluster \
   --genome-build grch38
 
 3D: structure-based clustering
+
 Denovonear cluster-structure \
   --in grch38.dnms.txt \
   --structures UP000005640_9606_HUMAN_v6.tar \
@@ -33,6 +35,7 @@ Denovonear cluster-structure \
   --genome-build grch38
 
 Gene-level mutation-rate estimation
+
 python gene_rates.py \
   --genes gene_ids.txt \
   --gencode gencode.v38.annotation.gtf \
@@ -40,6 +43,7 @@ python gene_rates.py \
   --out gene_rates.tsv
 
 Site-level missense mutation-rate estimation
+
 python site_rates.py \
   --genes gene_ids.txt \
   --gencode gencode.v38.annotation.gtf \

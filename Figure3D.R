@@ -1,7 +1,7 @@
 library(RIdeogram)
 
-#Figure 3F
-markers <- read.csv("data/Figure3F_markers.csv",stringsAsFactors=FALSE)
+#Figure 3D
+markers <- read.csv("data/Figure3D_markers.csv",stringsAsFactors=FALSE)
 
 data(human_karyotype,package="RIdeogram")
 data(gene_density,package="RIdeogram")
@@ -16,9 +16,9 @@ ideogram(
   width=170,
   Lx=220,
   Ly=35,
-  output="output/Figure3F.svg"
+  output="output/Figure3D.svg"
 )
 
-p <- svg2pdf("output/Figure3F.svg",file="output/Figure3F")
+p <- svg2pdf("output/Figure3D.svg",file="output/Figure3D")
 grid::grid.newpage()
 grid::grid.draw(p)
